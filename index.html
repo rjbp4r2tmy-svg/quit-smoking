@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Days Smoke-Free</title>
+<style>
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  padding: 16px;
+}
+h1 {
+  text-align: center;
+}
+.day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.clean { background: #22c55e; }
+.smoked { background: #ef4444; }
+.stats {
+  background: #020617;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🚭 100 Days Smoke-Free</h1>
+
+<div class="stats" id="stats"></div>
+<div id="days"></div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("quitData")) || Array(100).fill(null);
+const daysDiv = document.getElementById("days");
+const statsDiv = document.getElementById("stats");
+
+function render() {
+  daysDiv.innerHTML = "";
+  const cleanDays = data.filter(d => d === true).length;
+
+  statsDiv.innerHTML = `
+    <strong>Days Clean:</strong> ${cleanDays}/100<br>
+    <strong>Cigarettes Avoided:</strong> ${cleanDays * 10}<br>
+    <strong>Money Saved:</strong> ₹${cleanDays * 150}
+  `;
+
+  data.forEach((v, i) => {
+    const div = document.createElement("div");
+    div.className = "day";
+    div.innerHTML = `
+      <span>Day ${i + 1}</span>
+      <div>
+        <button class="clean" onclick="setDay(${i}, true)">Clean</button>
+        <button class="smoked" onclick="setDay(${i}, false)">Smoked</button>
+      </div>
+    `;
+    daysDiv.appendChild(div);
+  });
+}
+
+function setDay(i, val) {
+  data[i] = val;
+  localStorage.setItem("quitData", JSON.stringify(data));
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
